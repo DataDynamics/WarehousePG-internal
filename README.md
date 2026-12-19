@@ -33,7 +33,8 @@ and all artifacts land in `output/` (excluded from git).
 
 An Ansible playbook that installs the built RPMs onto an actual cluster lives
 in `install/` and is documented separately in
-[install/README.md](install/README.md).
+[install/README.md](install/README.md). To run a cluster on k3s from the same RPMs, see
+[k8s/README.md](k8s/README.md) (Korean).
 
 ## Prerequisites
 

@@ -23,7 +23,7 @@ DOCKER_RUN := docker run --rm --privileged \
   -v whpg-ccache:/root/.ccache \
   $(ENVS) $(IMAGE)
 
-.PHONY: all image source binary rpm rpm-only pxf verify shell clean
+.PHONY: all image source binary rpm rpm-only pxf verify shell clean k8s-image k8s-deploy
 
 ## all: image + source + binary tarball + rpm
 all: rpm
@@ -62,6 +62,14 @@ verify:
 ## shell: drop into the build container for debugging
 shell:
 	$(DOCKER_RUN) bash
+
+## k8s-image: build the runtime image from the RPMs and import it into k3s
+k8s-image:
+	bash scripts/k8s-build-image.sh
+
+## k8s-deploy: deploy to the local k3s (settings: k8s/deploy.env)
+k8s-deploy:
+	bash scripts/k8s-deploy.sh
 
 ## clean: remove all build output
 clean:

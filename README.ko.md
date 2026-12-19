@@ -14,7 +14,7 @@
 
 핵심 설정은 모두 `config/build.env` 한 곳에 모여 있습니다. 여기서 대상 태그, 버전 문자열, 설치 경로, 사용할 컨테이너 이미지, PXF 소스 등을 조정합니다. 실제 작업은 `scripts/` 아래 스크립트들이 나눠 맡습니다. `prepare-source.sh`는 태그를 `output/src`로 내보내면서 버전 파일을 심고, `build-binary.sh`는 configure·make·install을 거쳐 라이브러리를 번들링한 tar.gz를 만듭니다. `build-rpm.sh`는 그 tar.gz를 `rpm/warehouse-pg.spec.in` 템플릿으로 RPM화하며, `build-pxf.sh`는 설치된 GPHOME을 기준으로 PXF를 빌드해 별도의 RPM과 tar.gz를 만들어 냅니다. Rocky 9 툴체인은 `docker/Dockerfile.rocky9`로 정의되어 있으나, 기본적으로는 미리 만들어진 이미지를 내려받아 사용합니다. 전체를 엮는 오케스트레이터는 최상위 `Makefile`이며, 생성물은 모두 `output/`(git 추적 제외)에 쌓입니다.
 
-빌드된 RPM을 실제 클러스터에 설치하는 Ansible 플레이북은 `install/` 디렉터리에 있으며, 별도의 [install/README.md](install/README.md)에서 설명합니다.
+빌드된 RPM을 실제 클러스터에 설치하는 Ansible 플레이북은 `install/` 디렉터리에 있으며, 별도의 [install/README.md](install/README.md)에서 설명합니다. RPM으로 컨테이너 이미지를 만들어 k3s에 클러스터를 올리는 방법은 [k8s/README.md](k8s/README.md)를 참고하세요.
 
 ## 사전 준비
 

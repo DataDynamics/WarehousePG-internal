@@ -22,12 +22,12 @@ jobs:
           ./gitleaks git . --no-banner --redact
 
   shellcheck:
-    name: ShellCheck (scripts/)
+    name: ShellCheck (scripts/, k8s/image/)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck
-        run: shellcheck -S warning scripts/*.sh
+        run: shellcheck -S warning -s bash scripts/*.sh k8s/image/*.sh
 
   ansible-syntax:
     name: Ansible syntax check (install/)

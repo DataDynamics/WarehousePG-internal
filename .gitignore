@@ -6,3 +6,6 @@ install/files/*.rpm
 install/files/*.tar.gz
 install/_test_*.yml
 install/_test_*.ini
+
+# Site-specific Kubernetes settings
+k8s/deploy.env

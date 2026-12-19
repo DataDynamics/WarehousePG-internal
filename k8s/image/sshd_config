@@ -1,0 +1,11 @@
+Port 2222
+HostKey /home/gpadmin/.ssh/host_ed25519
+PidFile none
+UsePAM no
+AllowUsers gpadmin
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+X11Forwarding no
+MaxStartups 200
+MaxSessions 200
